@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>Строительная компания — Главная</title>
+    <meta name="description" content="Проектирование и строительство: частные дома, коммерческие объекты, реконструкция.">
+
+    <script>
+        (function () {
+            try {
+                var KEY = 'site_theme_v1';
+                var t = localStorage.getItem(KEY);
+                if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header" id="top">
+    <div class="wrap">
+        <div class="nav">
+            <a class="brand" href="#top" aria-label="На главную">
+                <div class="logo">🏗️</div>
+                <h1>СтройПроект</h1>
+            </a>
+
+            <nav class="menu" aria-label="Основное меню">
+                <a class="btn ghost link" data-link href="#page-projects">Проекты</a>
+                <a class="btn ghost link" data-link href="#page-gallery">Фотографии</a>
+                <a class="btn ghost link" data-link href="#page-about">О компании</a>
+                <a class="btn ghost link" data-link href="#page-reviews">Отзывы</a>
+                <a class="btn brand link" data-link href="#page-contacts">Контакты</a>
+                <button id="themeToggle" class="btn ghost" aria-pressed="false" title="Сменить тему">🌙 Тема</button>
+            </nav>
+
+            <button class="btn burger" id="openMenu" aria-label="Открыть меню">Меню ▾</button>
+        </div>
+    </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Меню">
+        <button class="btn" id="closeMenu">Закрыть</button>
+        <a class="btn ghost link" data-link href="#page-projects">Проекты</a>
+        <a class="btn ghost link" data-link href="#page-gallery">Фотографии</a>
+        <a class="btn ghost link" data-link href="#page-about">О компании</a>
+        <a class="btn brand link" data-link href="#page-contacts">Контакты</a>
+        <button id="themeToggleM" class="btn ghost" aria-pressed="false" title="Сменить тему">🌙 Тема</button>
+    </div>
+</div>
+
+<main>
+    <section class="hero">
+        <div class="bg-scene" aria-hidden="true">
+            <div class="bg-stripes top"></div>
+            <svg class="scene-svg" viewBox="0 0 1600 400" role="img" aria-label="Строительная панорама">
+                <rect x="0" y="0" width="1600" height="400" fill="#0e141d"/>
+                <g fill="#101621">
+                    <rect x="0" y="240" width="400" height="120"/>
+                    <rect x="420" y="210" width="220" height="150"/>
+                    <rect x="660" y="230" width="160" height="130"/>
+                    <rect x="840" y="200" width="280" height="160"/>
+                    <rect x="1140" y="250" width="220" height="110"/>
+                </g>
+                <g transform="translate(250,120)">
+                    <rect x="-6" y="0" width="12" height="180" fill="#1b2230"/>
+                    <rect x="-160" y="0" width="320" height="10" fill="#222a38"/>
+                    <g class="crane-trolley">
+                        <rect x="-10" y="8" width="20" height="12" fill="#2a3342"/>
+                        <rect x="-2" y="20" width="4" height="70" fill="#2a3342"/>
+                        <g class="crane-hook" transform="translate(0,90)">
+                            <rect x="-6" y="0" width="12" height="16" rx="2" fill="#ffb84d"/>
+                        </g>
+                    </g>
+                </g>
+                <g transform="translate(1200,140)">
+                    <rect x="-5" y="0" width="10" height="170" fill="#1b2230"/>
+                    <rect x="-140" y="0" width="280" height="10" fill="#222a38"/>
+                    <g class="crane-trolley" style="animation-duration:12s">
+                        <rect x="-8" y="8" width="16" height="12" fill="#2a3342"/>
+                        <rect x="-2" y="20" width="4" height="60" fill="#2a3342"/>
+                        <g class="crane-hook" transform="translate(0,80)" style="animation-duration:5s">
+                            <rect x="-5" y="0" width="10" height="14" rx="2" fill="#ffd166"/>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+            <div class="dust">
+                <span style="--x:12%;--t:9s;--d:0s"></span>
+                <span style="--x:22%;--t:8s;--d:1s"></span>
+                <span style="--x:30%;--t:10s;--d:.3s"></span>
+                <span style="--x:44%;--t:7s;--d:1.5s"></span>
+                <span style="--x:55%;--t:9s;--d:.8s"></span>
+                <span style="--x:62%;--t:8s;--d:2s"></span>
+                <span style="--x:70%;--t:9s;--d:1.2s"></span>
+                <span style="--x:78%;--t:7s;--d:2.4s"></span>
+                <span style="--x:85%;--t:8.5s;--d:.6s"></span>
+            </div>
+            <div class="bg-stripes"></div>
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="wrap">
+            <span class="chip" aria-hidden="true">15 лет на рынке</span>
+            <h2 class="hero-title">
+                Строим <span class="rotator" data-words="надёжно,в срок,с гарантией">надёжно</span>
+            </h2>
+            <p class="lead">Проектирование и строительство частных домов, коммерческих объектов и реконструкция. Работаем под ключ: от идеи и сметы до сдачи объекта.</p>
+            <div class="cta">
+                <a href="#page-projects" class="btn brand link" data-link>Смотреть проекты</a>
+                <a href="#page-contacts" class="btn link" data-link>Получить смету</a>
+            </div>
+
+            <div class="kpi">
+                <div class="card"><div class="muted">Реализовано</div><b>180+ проектов</b></div>
+                <div class="card"><div class="muted">Средний срок</div><b>5,5 месяцев</b></div>
+                <div class="card"><div class="muted">Гарантия</div><b>5 лет</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-projects" role="page" class="section show">
+        <div class="wrap">
+            <h3>Наши проекты</h3>
+            <input id="projSearch" placeholder="Поиск проекта..." class="input">
+
+            <div class="grid" id="projectsList">
+                <article class="card"><h4>Коттедж 250 м²</h4><p class="muted">Жилой дом · Готов · 2024</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+                <article class="card"><h4>Бизнес-центр 4 500 м²</h4><p class="muted">Коммерция · В работе · 2025</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+                <article class="card"><h4>Реконструкция цеха</h4><p class="muted">Промышленный · Готов · 2023</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+                <article class="card"><h4>Таунхаусы 12 секций</h4><p class="muted">Жилой комплекс · Проект · 2025</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+                <article class="card"><h4>Складской терминал 8 000 м²</h4><p class="muted">Промышленный · Готов · 2022</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+                <article class="card"><h4>Отель 120 номеров</h4><p class="muted">Коммерция · Проект · 2025</p><div class="cta"><a class="btn" href="#page-contacts">Запросить смету</a></div></article>
+            </div>
+        </div>
+
+        <div class="projects-foot" aria-hidden="true">
+            <div class="pf-ambient">
+                <div class="pf-stripes"></div>
+                <div class="pf-ticks"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-gallery" role="page" class="section">
+        <div class="wrap">
+            <h3>Фотогалерея</h3>
+            <div class="gallery" id="galleryGrid">
+                <figure class="ph reveal"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" alt="Монтаж арматуры"><figcaption>Монтаж арматуры</figcaption></figure>
+                <figure class="ph reveal"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop" alt="Башенный кран"><figcaption>Башенный кран</figcaption></figure>
+                <figure class="ph reveal"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Современный фасад"><figcaption>Современный фасад</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-about" role="page" class="about-band section">
+        <div class="about-ambient" aria-hidden="true">
+            <div class="ab-grid"></div>
+            <div class="ab-tape"></div>
+            <div class="ab-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+            <div class="ab-icons">
+            </div>
+        </div>
+        <div class="wrap">
+            <h3 class="reveal-up" style="--delay:0ms">Надёжная строительная компания полного цикла</h3>
+            <p class="muted reveal-up" style="--delay:80ms">Мы проектируем и возводим жилые и коммерческие здания с гарантией качества. Команда инженеров, архитекторов и строителей реализует проекты любого уровня сложности — от коттеджей до бизнес-центров.</p>
+            <div class="stats">
+                <div class="stat reveal-up" style="--delay:0ms"><span class="count" data-to="180" data-suffix="+">0</span><span>реализованных проектов</span></div>
+                <div class="stat reveal-up" style="--delay:120ms"><span class="count" data-to="15" data-suffix=" лет">0</span><span>успешной работы</span></div>
+                <div class="stat reveal-up" style="--delay:240ms"><span class="count" data-to="5" data-suffix=" лет">0</span><span>гарантия на объекты</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-reviews" role="page" class="section">
+        <div class="wrap">
+            <h3>Отзывы</h3>
+            <div class="quotes">
+                <div class="quote">Профессионально и в срок. Рекомендую!</div>
+                <div class="quote">Смета прозрачная, никаких сюрпризов.</div>
+                <div class="quote">Качество работ на высоте.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-contacts" role="page" class="section">
+        <div class="wrap">
+            <h3>Контакты</h3>
+            <div class="grid">
+                <div class="card">
+                    <p><b>Телефон:</b> <a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+                    <p><b>E-mail:</b> <a href="mailto:info@stroyproekt.ru">info@stroyproekt.ru</a></p>
+                    <p><b>Адрес:</b> г. Ваш город, ул. Примерная, 10</p>
+                    <p class="muted">График: пн–пт 9:00–19:00</p>
+                </div>
+                <form class="card" id="form" novalidate>
+                    <div class="grid two" style="gap:10px">
+                        <div><label class="muted" for="name">Имя</label><input class="btn input" id="name" name="name" placeholder="Как к вам обращаться" required></div>
+                        <div><label class="muted" for="phone">Телефон</label><input class="btn input" id="phone" name="phone" placeholder="Ваш телефон" required></div>
+                    </div>
+                    <div style="margin-top:10px">
+                        <label class="muted" for="msg">Сообщение</label>
+                        <textarea class="btn input" id="msg" name="msg" rows="4" placeholder="Кратко опишите задачу"></textarea>
+                    </div>
+                    <div class="cta">
+                        <button class="btn brand" type="submit">Отправить запрос</button>
+                        <small class="muted" id="formNote">Мы ответим в течение дня.</small>
+                    </div>
+                </form>
+                <div class="card"><p><b>Реквизиты</b></p><p class="muted">ООО «СтройПроект»<br>ИНН 0000000000 / КПП 000000000<br>р/с 40702... в АО «Банк»</p></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div>© 2025 ООО «СтройПроект». Все права защищены.</div>
+    </div>
+</footer>
+
+<a href="#page-contacts" class="floating-btn link" data-link title="Рассчитать смету">Рассчитать смету</a>
+
+<script defer src="main.js"></script>
+</body>
+</html>
